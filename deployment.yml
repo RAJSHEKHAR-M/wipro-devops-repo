@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-nginx-deployment
+  namespace: wipro2   # optional, remove if using default namespace
+spec:
+  replicas: 3         # number of replicas
+  selector:
+    matchLabels:
+      app: nginx-app
+  template:
+    metadata:
+      labels:
+        app: nginx-app
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx         # or your custom image: my-nginx-image
+        ports:
+        - containerPort: 80
